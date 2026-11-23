@@ -17,7 +17,7 @@ burlington-disk-golf-summer-camp,https://discgolfvermont.com/services/disc-golf-
 burlington-fc-soccer,https://www.burlingtonfc.org/#/,html,FALSE,,2026-11-23,3871531a21494434,not_posted,
 burlington-parks-rec,https://summerbtvparks.com/,rec1,FALSE,2027-02-04,,,not_posted,
 burlington-sd,https://www.bsdvt.org/our-schools/summer-program/,html,FALSE,,2026-11-23,14595674924d1804,not_posted,
-burlington-surf-club,https://www.burlingtonsurfclub.com/play/surf-club-camp.html,html,TRUE,,2026-11-23,cc3efd464b9a084b,posted,
+burlington-surf-club,https://www.burlingtonsurfclub.com/play/surf-club-camp.html,html,TRUE,,2026-11-23,cc3efd464b9a084b,not_posted,
 burlington-tennis-club,https://www.burlingtontennis.com/junior-programs,html,FALSE,,2026-11-23,540acda6827a9e90,not_posted,
 camp-common-ground,https://www.vermontcamps.org/camps/common-ground-center,html,TRUE,,2026-11-23,623376585ff68d31,not_posted,
 camp-outright,https://outrightvt.org/camp-outright/,html,FALSE,,2026-11-23,0707c152c47b2a3f,extracted,
@@ -35,7 +35,7 @@ community-sailing-center,https://communitysailingcenter.org/youth-camps/,html,FA
 crow-path,https://crowspath.org/programs/youth/preschool/preschool-summer/,manual,,,,,not_posted,Site refuses automated requests (HTTP 403 on 2026-11-23); check by hand in a browser
 davis-studio,https://davisstudiovt.com/summer-camps-at-a-glance-2025/,html,TRUE,,,,not_posted,fetch failed 2026-11-23: HTTP 404
 dunkley-gymnastics-camp,https://www.dunkleysgymnasticscamp.com/,html,FALSE,,2026-11-23,07a4ada38540163a,extracted,
-echo,https://www.echovermont.org/events-programs/camps/,html,TRUE,,2026-11-23,9aec822811173e8b,posted,
+echo,https://www.echovermont.org/events-programs/camps/,html,TRUE,,2026-11-23,9aec822811173e8b,not_posted,
 eco-explorers-vermont,https://www.ecoexplorersvt.org/,html,TRUE,,2026-11-23,01b2088c48d06817,not_posted,
 elph-summer-camp,https://www.erinlongworthvt.com/blog/2024/01/03/elph-summer-camp-2019,html,,,,,not_posted,fetch failed 2026-11-23: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1147)
 enchantment-camps,,manual,,,,,not_posted,
@@ -62,7 +62,7 @@ hardack-recreation-area-pool,https://stalbansvt.myrec.com/info/activities/progra
 healthy-kids,https://www.healthykidsprograms.com,html,FALSE,,2026-11-23,46b0dde1894bd8a6,not_posted,2026-11-23: homepage only says '2027 coming soon' for summer camp; no sessions or dates
 heartworks,https://heartworksearlyed.com/,html,TRUE,,,,not_posted,
 hockey-camp,https://gchockey.com/camps/vermont/cairns-arena,html,FALSE,,2026-11-23,9e39bcb090c65fa0,not_posted,
-hometown-hockey-vt,https://www.hometownhockeyvt.com/,html,TRUE,,2026-11-23,f5a9e96741c7d12c,posted,
+hometown-hockey-vt,https://www.hometownhockeyvt.com/,html,TRUE,,2026-11-23,f5a9e96741c7d12c,not_posted,
 horizons-day-camp,https://www.vermontcamps.org/camps/aloha-foundation-camp-horizons-day-camp,html,TRUE,,2026-11-23,47b6a94d95a0597f,not_posted,
 hulbert-outdoor-center,https://www.vermontcamps.org/camps/hulbert-outdoor-center,html,TRUE,,2026-11-23,acbd91c885f0986c,not_posted,
 international-sailing-school-club,https://www.vermontsailingschool.com/,html,FALSE,,2026-11-23,e3b0c44298fc1c14,not_posted,
@@ -80,7 +80,7 @@ links-at-lang-farm,https://findandgoseek.net/summer-camps,html,FALSE,,2026-11-23
 livery-horse-farm,https://www.liveryhorsefarm.com/,html,TRUE,,2026-11-23,3e2a1b01e4cb2611,not_posted,
 lost-nation-theater,https://lostnationtheater.org/introduction-to-theater-camps/,html,FALSE,,2026-11-23,d4138fd1b82dc5b0,extracted,
 lotus-lake-camp,https://www.vermontcamps.org/camps/lotus-lake-camp,html,TRUE,,2026-11-23,551e28631102a6ad,not_posted,
-lyric-theatre-company,https://lyrictheatrevt.org/portfolio/lyric-kids/,html,TRUE,,2026-11-23,34c75d45f5d25b56,posted,
+lyric-theatre-company,https://lyrictheatrevt.org/portfolio/lyric-kids/,html,TRUE,,2026-11-23,34c75d45f5d25b56,not_posted,
 makery,https://themakeryvt.com/,html,FALSE,,2026-11-23,617774e10871870a,not_posted,2026-11-23: 2027 is a January craft-night date on the homepage; no camp sessions listed
 maple-street-park-pool,https://www.ejrp.org/parks-facilities/maple-street-park,html,FALSE,,2026-11-23,61a29506eb87752e,not_posted,
 martial-way-self-defense-center,https://martialwayvt.com/wp/index.php/martial-arts-camps-children/,html,TRUE,,2026-11-23,f3cdb8625a33b821,not_posted,
@@ -108,7 +108,7 @@ purple-knights,https://purpleknightcamps.com/,html,FALSE,,2026-11-23,a9b5992ce0e
 red-clover-camp,https://campfindervt.com/region/vermont/?directory_type=summer-camps,html,FALSE,,2026-11-23,794fb6c94990ccc9,not_posted,
 regal-gymnastics-academy,https://www.regalgym.com/,html,FALSE,,2026-11-23,3e61df567261df52,not_posted,"2026-11-23: 2027 refers to an adult gymnastics meet (Jan 9, 2027) on the homepage; no summer 2027 camp sessions"
 retribe,http://www.retribe.org/,html,FALSE,,2026-11-23,c08005ad8b7cfd9b,not_posted,
-river-arts,https://www.riverartsvt.org/youth-programs,html,TRUE,,2026-11-23,47eb8a3389a1c1a0,posted,
+river-arts,https://www.riverartsvt.org/youth-programs,html,TRUE,,2026-11-23,47eb8a3389a1c1a0,not_posted,
 saint-michael-college-summer-camps,https://smcathletics.com/sports/2023/8/1/information-summer-camps-index.aspx,html,TRUE,,2026-11-23,b9510e6c5108109b,not_posted,
 school-of-creative-performing-arts,https://waterfrontdiving.com/,html,FALSE,,2026-11-23,dc12c9a3260f2119,not_posted,
 shelburne-farms,https://shelburnefarms.org/node/3376/2025-summer-camp-information,html,FALSE,2027-01-11,2026-11-23,aa5160fd308c4734,not_posted,2026-11-23: 2027 refers to Professional Learning and Inn dates; page still shows '2026 Dates and Sessions' for camp
@@ -134,7 +134,7 @@ vermont-jazz-camp,https://vtjazzcamp.com/,html,FALSE,,2026-11-23,b4da788315b3ed4
 vermont-lacrosse-camps,https://vtlaxcamps.com/,html,FALSE,,2026-11-23,d304e238e61c16d3,not_posted,
 vermont-simracer,https://vtsimracer.com/,html,,,,,not_posted,fetch failed 2026-11-23: HTTP 526
 very-merry-theater,https://www.verymerrytheatre.org/programs,html,FALSE,,2026-11-23,2d46c2b974884bf4,not_posted,
-vins-nature-camp,https://vinsweb.org/nature-camp/,html,TRUE,,2026-11-23,c133f8df996c0edd,posted,
+vins-nature-camp,https://vinsweb.org/nature-camp/,html,TRUE,,2026-11-23,c133f8df996c0edd,not_posted,
 vyoa-summer-symphony-camp,https://www.vyo.org/summersymphony/,html,FALSE,,2026-11-23,c778ab58a3f25f06,extracted,
 waldorf-school,https://lakechamplainwaldorfschool.org/summer-camp/,html,TRUE,,,,not_posted,fetch failed 2026-11-23: HTTP 404
 wilder-arts-studio,,manual,,,,,not_posted,
@@ -145,4 +145,4 @@ winooski-recreation-park,https://secure.rec1.com/VT/winooski-vt/catalog/index?fi
 winooski-sd,https://www.winooskivt.gov,html,TRUE,,2026-11-23,392ba0b1b735680e,not_posted,
 wonder-roots,https://www.wonderrootsllc.com/,html,FALSE,,2026-11-23,f3bd97e3db9ebbe0,not_posted,
 ymca-camp-abnaki,https://campabnaki.org/summer-camp-options/day-camp/#overnightR-dates-fees,html,FALSE,2027-01-07,2026-11-23,8dfc6f106b14d339,extracted,
-ywca-vt,https://ywcavt.org/dates-rates-registration,html,TRUE,,2026-11-23,28382676928f7c98,posted,
+ywca-vt,https://ywcavt.org/dates-rates-registration,html,TRUE,,2026-11-23,28382676928f7c98,not_posted,
