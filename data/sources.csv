@@ -1,6 +1,6 @@
 org_id,listing_url,kind,robots_ai_optout,expected_open,last_checked,last_hash,status_2027,notes
 ac-equestrians,https://www.facebook.com/ACEquestrians/,html,TRUE,,2026-12-10,60f6f77ac82fdde3,not_posted,
-ace-colchester,https://colchestervt.gov/340/ACE-Before-After-School-Program,html,TRUE,,2026-12-10,174c078811b9898e,posted,
+ace-colchester,https://colchestervt.gov/340/ACE-Before-After-School-Program,html,TRUE,,2026-12-10,174c078811b9898e,not_posted,"2026-12-10: before-and-after-school program; a 2027 mention is likely the 2026-27 school year, not camp sessions"
 aikido-of-champlain-valley,,manual,,,,,not_posted,
 alisa-kresge-basketball-camp-uvm,https://alisakresgebasketballcamp.com/camps/,html,FALSE,,2026-12-10,90fdef7bf343f64e,not_posted,
 alltogethernow,https://www.alltogethernowvt.org/summer_camps.html,html,FALSE,,2026-12-10,2e7b827b16dabc66,not_posted,
@@ -72,7 +72,7 @@ jericho-parks-recreation,https://www.jerichovt.org/Summer-Recreation,html,TRUE,,
 john-becker-basketball-camp,https://johnbeckerbasketballcamp.totalcamps.com/About%20Us,html,FALSE,,2026-12-10,e3b0c44298fc1c14,not_posted,
 jordan-kents-just-kids-skill-camp,https://jordankentcamps.com/vermont/,html,FALSE,,2026-12-10,dd638fa1598712bd,not_posted,
 king-street-center,https://www.kingstreetcenter.org,html,TRUE,,2026-12-10,535c186919172016,not_posted,
-lake-champlain-maritime-museum,https://www.lcmm.org/camps/day-camps/,html,FALSE,,2026-12-10,295297f616096505,posted,
+lake-champlain-maritime-museum,https://www.lcmm.org/camps/day-camps/,html,FALSE,,2026-12-10,295297f616096505,extracted,
 lake-champlain-waldorf-school,https://campfindervt.com/directory/lake-champlain-waldorf-school/,html,FALSE,,,,not_posted,fetch failed 2026-12-10: HTTP 404
 lake-champlain-yacht-club-junior-sailing,https://lcyc.info/,html,FALSE,,2026-12-10,aa24deed26944dfa,not_posted,
 let-go-your-mind,https://www.letgoyourmind.com/,html,FALSE,,2026-12-10,f9e9c97aa41f65de,not_posted,
@@ -101,7 +101,7 @@ one-arts,https://oneartscenter.com/camps/,html,FALSE,,2026-12-10,76a1ca97ad171f1
 onta-studio-ninja-science-camp,https://www.ontastudio.com/camps,html,FALSE,,2026-12-10,af77613759667673,not_posted,2026-11-23: page says 2026 camps are finished and 2027 summer camps will open in January 2027; no sessions yet (registration note staged)
 owl-feet-studio,https://owlfeetstudio.com/,html,FALSE,,2026-12-10,7b1754cf676b4997,not_posted,
 paint-create-kids-camp-by-burlington-paint,https://www.burlingtonpaintandsip.com/paint-n-create-kids-camp/,html,FALSE,,2026-12-10,32b373bd7cf9ffa2,not_posted,
-part-2,https://www.part2kids.com,html,FALSE,,2026-12-10,eb0f7866b3d77c0e,posted,2026-11-23: 2027 only in '2026/2027' school-year registration line on homepage; no summer 2027 sessions
+part-2,https://part2kids.com/summer-camps/,html,FALSE,,2026-12-10,b8ee5570c3ba63e8,not_posted,2026-12-10: summer-camps page has When/Where TBD and 2026 rates; registration 'opens in February'; 2027 only in school-year line
 petra-cliffs,https://www.petracliffs.com/camps,html,TRUE,,2026-12-10,75ffbaf03bd84a29,not_posted,
 pony-day-camps,https://www.erinlongworthvt.com/pony-camps,html,FALSE,,2026-12-10,e3b0c44298fc1c14,not_posted,fetch failed 2026-11-23: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1147)
 purple-knights,https://purpleknightcamps.com/,html,FALSE,,2026-12-10,a9b5992ce0e3a9c5,not_posted,
@@ -111,7 +111,7 @@ retribe,http://www.retribe.org/,html,FALSE,,2026-12-10,1bb3e5fe77da1484,not_post
 river-arts,https://www.riverartsvt.org/youth-programs,html,TRUE,,2026-12-10,90b6189ad47d3b6d,posted,
 saint-michael-college-summer-camps,https://smcathletics.com/sports/2023/8/1/information-summer-camps-index.aspx,html,TRUE,,2026-12-10,b9510e6c5108109b,not_posted,
 school-of-creative-performing-arts,https://waterfrontdiving.com/,html,FALSE,,2026-12-10,dc12c9a3260f2119,not_posted,
-shelburne-farms,https://shelburnefarms.org/node/3376/2025-summer-camp-information,html,FALSE,2027-01-11,2026-12-10,a8177db1746944ad,posted,2026-11-23: 2027 refers to Professional Learning and Inn dates; page still shows '2026 Dates and Sessions' for camp
+shelburne-farms,https://shelburnefarms.org/visit-and-learn/family-youth-programs/2027-summer-camp-information,html,FALSE,2027-01-10,2026-12-10,824b38529eeaca1d,not_posted,2026-12-10: 2027 application window (Jan 10-11) staged as org facts; sessions still '2026 Dates and Sessions'
 shelburne-museum-summer-camps,https://campfindervt.com/summer-camps-directory/,html,FALSE,,2026-12-10,571bb77b52b0be3b,not_posted,
 south-burlington-rec,https://secure.rec1.com/VT/south-burlington-vt-recreation-parks/catalog,rec1,FALSE,,,,not_posted,
 south-burlington-sd,https://www.sbschools.net/,html,FALSE,,2026-12-10,8b422d46a43fe321,not_posted,
