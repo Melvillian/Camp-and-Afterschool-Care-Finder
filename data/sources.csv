@@ -20,7 +20,7 @@ burlington-sd,https://www.bsdvt.org/our-schools/summer-program/,html,FALSE,,2026
 burlington-surf-club,https://www.burlingtonsurfclub.com/play/surf-club-camp.html,html,TRUE,,2026-11-23,cc3efd464b9a084b,not_posted,
 burlington-tennis-club,https://www.burlingtontennis.com/junior-programs,html,FALSE,,2026-11-23,540acda6827a9e90,not_posted,
 camp-common-ground,https://www.vermontcamps.org/camps/common-ground-center,html,TRUE,,2026-11-23,623376585ff68d31,not_posted,
-camp-outright,https://outrightvt.org/camp-outright/,html,FALSE,,2026-11-23,0707c152c47b2a3f,extracted,
+camp-outright,https://outrightvt.org/camp-outright/,html,FALSE,,2026-11-23,0707c152c47b2a3f,merged,
 capital-soccer,,manual,,,,,not_posted,
 catamount-kids,https://www.catamountkids.com/about-catamount-kids/,html,,,,,not_posted,"fetch failed 2026-11-23: [Errno 8] nodename nor servname provided, or not known"
 catamount-outdoor-family-centers,https://catamountoutdoor.org/camps,html,FALSE,,2026-11-23,f2dcfa1128c53c60,not_posted,
