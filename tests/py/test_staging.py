@@ -47,6 +47,14 @@ class Checks(unittest.TestCase):
                     dict(program_year="2026"), dict(program_year="1999")):
             self.assertEqual(len(st.check_rows([self.good(**bad)], {"o1"})), 1, bad)
 
+    def test_cost_per_week_must_be_a_bare_number(self):
+        for ok in ("", "0", "250", "262.50"):
+            self.assertEqual(st.check_rows([self.good(cost_per_week=ok)], {"o1"}), [], ok)
+        for bad in ("$1,400", "1,400", "$250", "250/week", "free"):
+            problems = st.check_rows([self.good(cost_per_week=bad)], {"o1"})
+            self.assertEqual(len(problems), 1, bad)
+            self.assertIn("cost_per_week", problems[0])
+
     def test_deleted_rows_need_no_source(self):
         self.assertEqual(st.check_rows([self.good(review="delete", source_url="")], {"o1"}), [])
 

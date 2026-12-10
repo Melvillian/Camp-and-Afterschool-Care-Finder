@@ -95,6 +95,21 @@ class Collect(unittest.TestCase):
         self.assertEqual([t for t, _ in rejected], ["t2"])
         self.assertIn("start_date", rejected[0][1])
 
+    def test_a_price_the_sheet_reformatted_is_read_as_a_number(self):
+        # A cell that is not Plain text shows a typed 1400 as $1,400, and the CSV export sends what is shown.
+        for typed, want in (("$1,400", "1400"), ("1,400", "1400"), ("$250", "250"), ("$262.50", "262.50"),
+                            ("$1,400.00", "1400"), ("250", "250"), ("", "")):
+            self.drafts = [self.d("t1", "o1-camp-2027", cost_per_week=typed)]
+            staged, _, rejected = self.run_collect()
+            self.assertEqual(staged["o1"][0]["cost_per_week"], want, typed)
+            self.assertNotIn("t1", [t for t, _ in rejected])
+
+    def test_a_price_that_is_not_a_number_rejects_the_task(self):
+        self.drafts = [self.d("t1", "o1-camp-2027", cost_per_week="$250 per week")]
+        staged, _, rejected = self.run_collect()
+        self.assertNotIn("o1", staged)
+        self.assertIn("cost_per_week", dict(rejected)["t1"])
+
     def test_staged_rows_are_complete_and_keep_review(self):
         staged, _, _ = self.run_collect()
         row = staged["o1"][1]

@@ -83,6 +83,22 @@ def clean_cell(value: str) -> str:
     return value[1:] if value[:1] == "'" and value[1:2] in ("=", "+", "-", "@") else value
 
 
+SHEET_MONEY_RE = re.compile(r"\$?(\d{1,3}(,\d{3})+|\d+)(\.\d+)?")
+
+
+def plain_number(value: str) -> str:
+    """A price as Google Sheets shows it ($1,400 or 1,400.00) as the bare number that was typed (1400).
+
+    A cell that is not Plain text displays a typed 1400 as currency, and the CSV export sends what is displayed.
+    Anything that is not such a number is returned unchanged, for the checks to reject.
+    """
+    if not SHEET_MONEY_RE.fullmatch(value):
+        return value
+    number = value.replace("$", "").replace(",", "")
+    whole, _, cents = number.partition(".")
+    return whole if not cents.strip("0") else number
+
+
 def _records(text: str, tab: str) -> list[list[str]]:
     if re.match(r"\s*<(!doctype|html)", text[:200], re.I):
         raise SheetError(f"{tab} tab came back as a web page, not CSV "
@@ -274,6 +290,7 @@ def collect_done(tasks, drafts, orgs, already_done, org_ids, season, today, take
                      if r.get("row_id") and r["row_id"] not in known_ids.get(org, set())]
         problems += [f"row {i}: review 'merged' is set by the maintainer's merge: write ok, fixed or delete"
                      for i, r in enumerate(rows, 1) if r.get("review") == "merged"]
+        rows = [{**r, "cost_per_week": plain_number(r.get("cost_per_week") or "")} for r in rows]
         rows = [{**r, "source_url": r.get("source_url") or ("" if r.get("row_id") else listing_urls.get(org, ""))}
                 for r in rows]
         new_rows = staging.prepare([{**r, "program_id": r.get("row_id", "")} for r in rows], org, season, taken, today)
