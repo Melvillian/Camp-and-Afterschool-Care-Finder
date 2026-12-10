@@ -310,7 +310,7 @@ python3 -m unittest discover -s tests/py
 
 with this message:
 
-> REMINDER: the volunteer Google Sheet is still editable by anyone with the link. Restrict editing, set up the service-account key, then set "public_edit" to false in data/ingest_config.json.
+> REMINDER: the volunteer Google Sheet is still editable by anyone with the link. Restrict editing, then set "public_edit" to false in data/ingest_config.json.
 
 It is on purpose. It stays red, and so does the full test command, until you lock the Sheet down and set `"public_edit": false` in `data/ingest_config.json`.
 
@@ -320,7 +320,7 @@ It is on purpose. It stays red, and so does the full test command, until you loc
 2. Add each volunteer who should edit as an **Editor** by their Google account email. Anyone who is not on the list can still read the Sheet but cannot change it.
 3. Set `"public_edit": false` in `data/ingest_config.json`. The test passes from then on.
 
-Setting up the service-account key is the other half of the reminder, and it is **not built**. Writing to the Sheet directly would need the key and some code that does not exist yet (see part 8). Until then, you still paste by hand, as in step 1.6. You can do that as the owner, since you can edit; locking the Sheet down does not stop it. The test only asks that `public_edit` be false; it does not check for a key.
+Locking the Sheet down does not change how you update it. Nothing writes to the Sheet by script (see part 8), so you still import the `_to_paste` files by hand, as in step 1.6, and as the owner you can always edit. The test only asks that `public_edit` be false; it does not look at the Sheet's real sharing setting, so check that in a private browser window.
 
 ## 7. Testing the extraction skill after you edit it
 
