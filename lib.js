@@ -78,6 +78,12 @@
     return result;
   }
 
+  // The newest season any of these programs belongs to, as a string, or null when none has a year.
+  function newestSeason(programs) {
+    const best = Math.max(0, ...programs.map(yearOf));
+    return best ? String(best) : null;
+  }
+
   // Greatest year among 'lastSeason' programs, as a string, or null when there are none.
   function lastSeasonYear(programs, visibility) {
     let best = 0;
@@ -423,7 +429,7 @@
     };
   }
 
-  return { escapeHtml, safeUrl, formatAddress, isPast, defaultVisibility, lastSeasonYear, localEditsStatus, seasonYear, registrationList, parseCsv, parseCsvRows, groupTasks, boardTasks, validIso,
+  return { escapeHtml, safeUrl, formatAddress, isPast, defaultVisibility, lastSeasonYear, newestSeason, localEditsStatus, seasonYear, registrationList, parseCsv, parseCsvRows, groupTasks, boardTasks, validIso,
     calendarStart, dataCounts, parseCsvTable, toCsv, applyTableChanges, newProgramId, adminProgramYear, adminMayEdit, seasonRowChanges,
     programFormPatch, orgFormPatch };
 });
