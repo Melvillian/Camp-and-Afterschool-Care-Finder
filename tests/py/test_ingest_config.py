@@ -4,7 +4,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
 import ingest_config as ic
 
 MSG = ('REMINDER: the volunteer Google Sheet is still editable by anyone with the link. '
-       'Restrict editing, set up the service-account key, then set "public_edit" to false '
+       'Restrict editing, then set "public_edit" to false '
        'in data/ingest_config.json.')
 CFG = {"public_edit": True, "secure_by": "2026-12-20"}
 

@@ -6,7 +6,7 @@ from pathlib import Path
 CONFIG_PATH = Path(__file__).resolve().parents[1] / "data" / "ingest_config.json"
 
 REMINDER = ('REMINDER: the volunteer Google Sheet is still editable by anyone with the link. '
-            'Restrict editing, set up the service-account key, then set "public_edit" to false '
+            'Restrict editing, then set "public_edit" to false '
             'in data/ingest_config.json.')
 
 
