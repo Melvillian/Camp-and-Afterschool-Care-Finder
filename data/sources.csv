@@ -1,6 +1,6 @@
 org_id,listing_url,kind,robots_ai_optout,expected_open,last_checked,last_hash,status_2027,notes
 ac-equestrians,https://www.facebook.com/ACEquestrians/,html,TRUE,,2026-11-23,60f6f77ac82fdde3,not_posted,
-ace-colchester,,manual,,,,,not_posted,
+ace-colchester,https://colchestervt.gov/340/ACE-Before-After-School-Program,html,TRUE,,,,not_posted,
 aikido-of-champlain-valley,,manual,,,,,not_posted,
 alisa-kresge-basketball-camp-uvm,https://alisakresgebasketballcamp.com/camps/,html,FALSE,,2026-11-23,90fdef7bf343f64e,not_posted,
 alltogethernow,https://www.alltogethernowvt.org/summer_camps.html,html,FALSE,,2026-11-23,2e7b827b16dabc66,not_posted,
@@ -37,7 +37,7 @@ davis-studio,https://davisstudiovt.com/summer-camps-at-a-glance-2025/,html,TRUE,
 dunkley-gymnastics-camp,https://www.dunkleysgymnasticscamp.com/,html,FALSE,,2026-11-23,07a4ada38540163a,extracted,
 echo,https://www.echovermont.org/events-programs/camps/,html,TRUE,,2026-11-23,9aec822811173e8b,not_posted,
 eco-explorers-vermont,https://www.ecoexplorersvt.org/,html,TRUE,,2026-11-23,01b2088c48d06817,not_posted,
-elph-summer-camp,https://www.erinlongworthvt.com/blog/2024/01/03/elph-summer-camp-2019,html,,,,,not_posted,fetch failed 2026-11-23: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1147)
+elph-summer-camp,https://www.erinlongworthvt.com/blog/2024/01/03/elph-summer-camp-2019,html,FALSE,,,,not_posted,fetch failed 2026-11-23: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1147)
 enchantment-camps,,manual,,,,,not_posted,
 essex-junction-rec,https://www.ejrp.org/school-age-childcare/summer-full-day-camps,html,FALSE,,2026-11-23,536d63380a880b03,not_posted,2026-11-23: page only says to check back in January for Summer 2027 registration details; no sessions or dates
 rec-kids-essex,https://www.ejrp.org,html,FALSE,,2026-11-23,190e8cdf0b6dec7b,not_posted,
@@ -103,7 +103,7 @@ owl-feet-studio,https://owlfeetstudio.com/,html,FALSE,,2026-11-23,7b1754cf676b49
 paint-create-kids-camp-by-burlington-paint,https://www.burlingtonpaintandsip.com/paint-n-create-kids-camp/,html,FALSE,,2026-11-23,32b373bd7cf9ffa2,not_posted,
 part-2,https://www.part2kids.com,html,FALSE,,2026-11-23,57c1f568a3b9395c,not_posted,2026-11-23: 2027 only in '2026/2027' school-year registration line on homepage; no summer 2027 sessions
 petra-cliffs,https://www.petracliffs.com/camps,html,TRUE,,2026-11-23,0d7d34e60634b75c,not_posted,
-pony-day-camps,https://www.erinlongworthvt.com/pony-camps,html,,,,,not_posted,fetch failed 2026-11-23: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1147)
+pony-day-camps,https://www.erinlongworthvt.com/pony-camps,html,FALSE,,,,not_posted,fetch failed 2026-11-23: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1147)
 purple-knights,https://purpleknightcamps.com/,html,FALSE,,2026-11-23,a9b5992ce0e3a9c5,not_posted,
 red-clover-camp,https://campfindervt.com/region/vermont/?directory_type=summer-camps,html,FALSE,,2026-11-23,794fb6c94990ccc9,not_posted,
 regal-gymnastics-academy,https://www.regalgym.com/,html,FALSE,,2026-11-23,3e61df567261df52,not_posted,"2026-11-23: 2027 refers to an adult gymnastics meet (Jan 9, 2027) on the homepage; no summer 2027 camp sessions"
