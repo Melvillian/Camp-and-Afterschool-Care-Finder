@@ -36,7 +36,8 @@ let activeFilters = {
   scholarship: '',
   county: '',
   date: '',
-  showPast: false
+  showPast: false,
+  newSeasonOnly: false
 };
 
 // ===== DOM References =====
@@ -50,6 +51,9 @@ const filterMaxCost = document.getElementById('filterMaxCost');
 const filterScholarship = document.getElementById('filterScholarship');
 const filterCounty = document.getElementById('filterCounty');
 const filterShowPast = document.getElementById('filterShowPast');
+// Camps page only: narrows the list to the newest season once some organizations have posted it.
+const filterNewSeasonOnly = document.getElementById('filterNewSeasonOnly');
+let newestSeason = null;
 const filterDate = document.getElementById('filterDate');
 
 const labelType = document.getElementById('labelType');
@@ -305,6 +309,7 @@ function applyFilters() {
 
   let results = categoryPrograms().filter(p => {
     if (!activeFilters.showPast && visibility.get(p.uid) === 'hidden') return false;
+    if (activeFilters.newSeasonOnly && CampLib.seasonYear(p) !== newestSeason) return false;
 
     if (search) {
       const haystack = [
@@ -983,7 +988,8 @@ function clearAllFilters() {
     scholarship: '',
     county: '',
     date: '',
-    showPast: false
+    showPast: false,
+    newSeasonOnly: false
   };
 
   searchInput.value = '';
@@ -998,6 +1004,7 @@ function clearAllFilters() {
   if (filterDate) filterDate.value = '';
   filterShowPast.checked = false;
   activeFilters.showPast = false;
+  if (filterNewSeasonOnly) filterNewSeasonOnly.checked = false;
 }
 
 // ===== Event Listeners =====
@@ -1011,6 +1018,7 @@ filterMaxCost.addEventListener('change', e => { activeFilters.maxCost = e.target
 filterScholarship.addEventListener('change', e => { activeFilters.scholarship = e.target.value; update(); });
 filterCounty.addEventListener('change', e => { activeFilters.county = e.target.value; update(); });
 filterShowPast.addEventListener('change', e => { activeFilters.showPast = e.target.checked; update(); });
+if (filterNewSeasonOnly) filterNewSeasonOnly.addEventListener('change', e => { activeFilters.newSeasonOnly = e.target.checked; update(); });
 
 btnClearSearch.addEventListener('click', () => {
   searchInput.value = '';
@@ -1159,6 +1167,12 @@ function init() {
   if (seasonYear) {
     seasonNotice.textContent = `Listings marked ${seasonYear} are last season's, shown for reference until that camp posts new dates.`;
     seasonNotice.classList.remove('hidden');
+  }
+  // Offer "Only show <year> listings" when the list mixes the newest season with last season's listings.
+  newestSeason = CampLib.newestSeason(categoryPrograms());
+  if (filterNewSeasonOnly && newestSeason && seasonYear && seasonYear !== newestSeason) {
+    document.getElementById('newSeasonLabel').textContent = `Only show ${newestSeason} listings`;
+    document.getElementById('newSeasonGroup').classList.remove('hidden');
   }
   calendarState = CampLib.calendarStart(categoryPrograms(), TODAY);
   applyCategoryUiText();

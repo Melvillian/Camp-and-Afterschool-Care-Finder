@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { escapeHtml, safeUrl, formatAddress, isPast, defaultVisibility, lastSeasonYear, localEditsStatus, seasonYear, registrationList, parseCsv, parseCsvRows, groupTasks, boardTasks } = require('../../lib.js');
+const { escapeHtml, safeUrl, formatAddress, isPast, defaultVisibility, lastSeasonYear, newestSeason, localEditsStatus, seasonYear, registrationList, parseCsv, parseCsvRows, groupTasks, boardTasks } = require('../../lib.js');
 
 test('escapeHtml escapes markup characters', () => {
   assert.equal(escapeHtml(`<img src=x onerror="a('b')">&`),
@@ -68,6 +68,13 @@ test('defaultVisibility: start date only, on the boundary', () => {
 test('defaultVisibility: year falls back to the dates, then to 0', () => {
   const programs = [P('f1', 'F', '', '2026-07-06', '2026-07-10'), P('f2', 'F', '', '2027-07-05', '2027-07-09'), P('f3', 'F', '')];
   assert.deepEqual(Object.fromEntries(defaultVisibility(programs, T)), { f1: 'hidden', f2: 'current', f3: 'hidden' });
+});
+
+test('newestSeason is the latest year any program belongs to', () => {
+  assert.equal(newestSeason([P('a1', 'A', '2026', '2026-07-06', '2026-07-10'), P('b2', 'B', '2027', '2027-07-05', '2027-07-09')]), '2027');
+  assert.equal(newestSeason([P('c1', 'C', '', '2026-07-06', '2026-07-10')]), '2026');
+  assert.equal(newestSeason([P('d1', 'D', '', '', '')]), null);
+  assert.equal(newestSeason([]), null);
 });
 
 test('lastSeasonYear is null when nothing is last season', () => {
