@@ -112,6 +112,9 @@ def prepare(rows: list[dict], org_id: str, season: int, taken: set[str], today: 
     return out
 
 
+COST_RE = re.compile(r"\d+(\.\d+)?")
+
+
 def _parse_date(value: str):
     if not validate_data.DATE_RE.match(value):
         return None
@@ -148,6 +151,9 @@ def check_rows(rows: list[dict], org_ids: set[str], season: int | None = None) -
                 problems.append(f"{label}: {col} '{value}' is not a real YYYY-MM-DD date")
             elif parsed.year != season:
                 problems.append(f"{label}: {col} {value} is outside the {season} season")
+        cost = (row.get("cost_per_week") or "").strip()
+        if cost and not COST_RE.fullmatch(cost):
+            problems.append(f"{label}: cost_per_week '{cost[:20]}' must be a number with no $ or words, like 250")
         review = (row.get("review") or "").strip()
         if review not in REVIEW_VALUES:
             problems.append(f"{label}: review '{review}' must be blank, ok, fixed or delete")
