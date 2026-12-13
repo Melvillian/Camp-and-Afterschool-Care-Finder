@@ -16,7 +16,7 @@ CAN'T TYPE IN A CELL? Only people a maintainer has added can edit. Sign in to Go
 
 2. DO IT
 The kind column says what to do:
-- find_page (2 min): the camp's web page is missing or broken. Search for their summer camp page. Paste its address into volunteer_notes.
+- find_page (2 min): the camp's web page is missing or broken. Search for their summer camp page. Paste its address into volunteer_notes. If the organization has no camp to list (it closed, or it does not run camps), do not paste an address: say why in volunteer_notes and set status to not_relevant instead of done.
 - check_draft (10 min): open the Drafts tab and find rows with your task_id. Open the source_url page and compare each row with it.
 - check_changes (10 min): the camp's page changed. Compare the Drafts rows with the page and fix what is out of date.
 - enter_new (45 min): the page could not be read by computer. Read it yourself and add one Drafts row for each camp session. Copy the task_id and org_id from your task's row, leave row_id blank, and fill in what the page says.

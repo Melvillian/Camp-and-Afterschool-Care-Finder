@@ -330,6 +330,38 @@ class Pull(PullCase):
         self.assertEqual((gamma["listing_url"], gamma["kind"], gamma["notes"]),
                          ("https://gamma.example.org/summer.pdf", "pdf", "keep me"))
 
+    def not_relevant_tasks(self, kind="find_page", org="gamma"):
+        tasks = (FIXTURES / "tasks.csv").read_text()
+        return tasks.replace("t-gamma,gamma,Gamma Arts,find_page,2,2027-02-01,,done,Lee,,https://gamma.example.org/summer.pdf",
+                             f"t-gamma,{org},Gamma Arts,{kind},2,2027-02-01,,not_relevant,Lee,,not a camp")
+
+    def gamma(self):
+        return next((r for r in sources.load(self.root / "data" / "sources.csv") if r["org_id"] == "gamma"), None)
+
+    def test_not_relevant_find_page_sets_the_source_to_not_running(self):
+        code, out = self.pull(fake_download(Tasks=self.not_relevant_tasks()))
+        self.assertEqual(code, 0, out)
+        self.assertIn("not relevant: gamma: not_posted -> not_running in sources.csv", out)
+        gamma = self.gamma()
+        self.assertEqual((gamma["status_2027"], gamma["listing_url"]), ("not_running", "https://old.example.org"))
+        self.assertNotIn("t-gamma", [h["task_id"] for h in self.read_csv(self.private / "_needs_help.csv")])
+        self.assertIsNone(ss.task_for(gamma, False))
+        # Applied once: a maintainer who sets the status back is not overruled by the next pull.
+        rows = sources.load(self.root / "data" / "sources.csv")
+        next(r for r in rows if r["org_id"] == "gamma")["status_2027"] = "not_posted"
+        sources.save(rows, self.root / "data" / "sources.csv")
+        code, out = self.pull(fake_download(Tasks=self.not_relevant_tasks()))
+        self.assertNotIn("not relevant:", out)
+        self.assertEqual(self.gamma()["status_2027"], "not_posted")
+
+    def test_not_relevant_is_only_for_find_page_and_known_organizations(self):
+        code, out = self.pull(fake_download(Tasks=self.not_relevant_tasks(kind="enter_new")))
+        self.assertIn("WARNING t-gamma: status 'not_relevant' is only for find_page tasks: skipped", out)
+        self.assertEqual(self.gamma()["status_2027"], "not_posted")
+        code, out = self.pull(fake_download(Tasks=self.not_relevant_tasks(org="nobody")))
+        self.assertIn("WARNING t-gamma: org_id 'nobody' is not in organizations.csv: not_relevant ignored", out)
+        self.assertIsNone(next((r for r in sources.load(self.root / "data" / "sources.csv") if r["org_id"] == "nobody"), None))
+
     def test_cleared_orgs_cell_clears_the_staged_fact(self):
         # F5: the reviewed Orgs row replaces the stored facts, blanks included
         staging.upsert_org_facts(2027, [{"org_id": "alpha", "registration_opens_early": "2027-02-01",

@@ -21,7 +21,7 @@ How `status_2027` moves:
 | `extracted` | Draft rows are in staging | A volunteer checks them; `merge_staging.py` sets `merged`. |
 | `merged` | Rows are live | `watch_sources.py` sets `changed` if the page text changes later. Merge also marks the staging file's rows `review = merged`, so the same file is never merged twice. |
 | `changed` | A live page changed | A volunteer updates the rows; merge sets `merged` again. |
-| `not_running` | The camp is not running | You set it by hand. |
+| `not_running` | The camp is not running, or the organization has no camp to list | `pull` sets it when a volunteer marks a `find_page` task `not_relevant`. You can also set it by hand. No task is ever made for a `not_running` source. To bring one back, set the status to `not_posted` by hand. |
 
 ## 1. The weekly routine
 
@@ -45,7 +45,8 @@ It downloads the Tasks, Drafts and Orgs tabs, takes about four seconds (it waits
 - `Drafts rows: N added, N removed, N edited`;
 - `staged N row(s) for <org_id>` for each task that was finished and passed the checks. Those rows are now in `data/staging/2027/<org_id>.csv`;
 - `page for <org_id>: <old address> -> <new address>` when a volunteer finished a `find_page` task. The new address is now in `sources.csv`. When it is on a different site, the line ends `[new site: robots_ai_optout blanked, run sources.py robots]`: the old site's robots answer and page hash were cleared, so the source is hand-entry only until you ask the new site;
-- `WARNING ...` for Tasks rows it skipped (no `task_id`, a repeated `task_id`, an odd status or kind);
+- `not relevant: <org_id>: <old status> -> not_running in sources.csv` when a volunteer set a `find_page` task's status to `not_relevant`, meaning the organization has no camp to list. Read the task's `volunteer_notes` for the reason. The organization gets no more tasks. Its listings from earlier seasons stay on the site: if they should go too, set them to `inactive` yourself. This is applied once per task, so if you set the status back in `sources.csv` a later pull does not undo it;
+- `WARNING ...` for Tasks rows it skipped (no `task_id`, a repeated `task_id`, an odd status or kind, `not_relevant` on a task that is not a `find_page`);
 - `NEEDS HELP <task_id>: <reason>` for finished tasks that failed the checks.
 
 **Check every `page for` line before the watch runs.** Anyone with the Sheet link can type an address, and the watch will fetch it from your machine. Pull already refuses addresses that are not `http(s)`, bare IP addresses, `localhost` and local names. It cannot tell whether a normal-looking site belongs to the organization. For each line, open the new address and make sure it is the organization's own site (or its town's or school's). If it is not, put the old address back in `sources.csv`. For each line marked `new site`, run `python3 scripts/sources.py robots` before step 1.4; it asks only the sites with a blank answer.

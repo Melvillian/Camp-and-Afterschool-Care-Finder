@@ -95,7 +95,7 @@ Which path an organization takes after `posted` depends on two columns of its ro
 | `html` or `pdf` | `TRUE` or blank | A volunteer | `enter_new` (45 minutes) |
 | `rec1`, `gated`, `manual` | any | A volunteer | `enter_new` (45 minutes) |
 
-Two other tasks exist. `find_page` (2 minutes) is made when an organization has no page address or the watcher could not fetch it. `check_changes` (10 minutes) is made when a merged organization's page changes.
+Two other tasks exist. `find_page` (2 minutes) is made when an organization has no page address or the watcher could not fetch it. It ends one of two ways: `done` with the page address, or `not_relevant` when the organization has no camp to list, which sets the source to `not_running` so no further tasks are made for it. `check_changes` (10 minutes) is made when a merged organization's page changes.
 
 ## 3. The Sheet round trip
 
