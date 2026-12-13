@@ -214,12 +214,14 @@
   }
 
   // Open tasks by time (<=5, 6-15, longer or unreadable), each by due date (blank or invalid last), then org name.
-  // Tasks with a status other than the four known ones count in total only.
+  // A not_relevant task (the organization has no camp to list) is finished, so it counts as done.
+  // Tasks with any other unknown status count in total only.
   function groupTasks(tasks) {
     const counts = { open: 0, claimed: 0, done: 0, needs_help: 0, total: tasks.length };
     const quick = [], medium = [], long = [];
     tasks.forEach(t => {
-      const status = String(t.status === undefined ? '' : t.status).trim().toLowerCase();
+      const raw_status = String(t.status === undefined ? '' : t.status).trim().toLowerCase();
+      const status = raw_status === 'not_relevant' ? 'done' : raw_status;
       if (!Object.prototype.hasOwnProperty.call(counts, status) || status === 'total') return;
       counts[status]++;
       if (status !== 'open') return;

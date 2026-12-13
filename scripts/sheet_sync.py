@@ -34,7 +34,10 @@ ROOT = Path(__file__).resolve().parents[1]
 TASK_COLUMNS = ["task_id", "org_id", "org_name", "kind", "minutes", "due", "source_url", "status",
                 "claimed_by", "claimed_on", "volunteer_notes"]
 TASK_KINDS = {"find_page", "check_draft", "enter_new", "check_changes"}
-TASK_STATUSES = {"open", "claimed", "done", "needs_help"}
+TASK_STATUSES = {"open", "claimed", "done", "needs_help", "not_relevant"}
+# A volunteer sets this on a find_page task when the organization has no camp to list: pull then sets the
+# organization to not_running in sources.csv, and a not_running source gets no tasks.
+NOT_RELEVANT = "not_relevant"
 DRAFT_COLUMNS = (["task_id", "row_id", "review"] + [c for c in staging.PROGRAM_COLUMNS if c != "program_id"]
                  + ["source_url", "source_quote"])
 ORG_COLUMNS = ["task_id", "org_id", "registration_opens", "registration_opens_early", "registration_notes",
@@ -200,7 +203,8 @@ def diff_drafts(old: list[dict], new: list[dict]) -> tuple[int, int, int]:
 def check_tasks(tasks: list[dict]) -> tuple[list[dict], list[str], list[tuple[str, str]]]:
     """Usable tasks, a message for each one skipped, and (task_id, reason) for skipped tasks marked done.
 
-    A skipped task is one with no id, a repeated id, or an odd status or kind.
+    A skipped task is one with no id, a repeated id, an odd status or kind, or not_relevant on a task that
+    is not a find_page.
     """
     good, messages, skipped_done, seen = [], [], [], set()
     for t in tasks:
@@ -214,6 +218,8 @@ def check_tasks(tasks: list[dict]) -> tuple[list[dict], list[str], list[tuple[st
             reason = f"status '{t.get('status', '')}' is not one of {', '.join(sorted(TASK_STATUSES))}: skipped"
         elif t.get("kind", "") not in TASK_KINDS:
             reason = f"kind '{t.get('kind', '')}' is not one of {', '.join(sorted(TASK_KINDS))}: skipped"
+        elif t["status"] == NOT_RELEVANT and t["kind"] != "find_page":
+            reason = f"status '{NOT_RELEVANT}' is only for find_page tasks: skipped"
         else:
             seen.add(tid)
             good.append(t)
@@ -254,6 +260,14 @@ def find_page_urls(tasks, orgs, already_done) -> tuple[dict[str, str], list[tupl
         else:
             urls[task["org_id"]] = url
     return urls, rejected
+
+
+def not_relevant_orgs(tasks: list[dict], old_tasks: list[dict]) -> list[tuple[str, str]]:
+    """(task_id, org_id) for each find_page task set to not_relevant since the last pull."""
+    before = {t.get("task_id") for t in old_tasks
+              if t.get("status") == NOT_RELEVANT and t.get("kind") == "find_page"}
+    return [(t["task_id"], t["org_id"]) for t in tasks
+            if t["status"] == NOT_RELEVANT and t["task_id"] not in before]
 
 
 def collect_done(tasks, drafts, orgs, already_done, org_ids, season, today, taken_extra=(), known_ids=None,
@@ -366,6 +380,23 @@ def _apply_urls(urls: dict[str, str], path: Path) -> list[str]:
     return lines
 
 
+def _apply_not_running(orgs: list[str], path: Path) -> list[str]:
+    """Set these organizations to not_running in sources.csv; one line per organization that changed."""
+    rows = sources.load(path)
+    lines = []
+    for org in orgs:
+        row = next((r for r in rows if r["org_id"] == org), None)
+        if row is None:
+            row = {**dict.fromkeys(sources.COLUMNS, ""), "org_id": org, "status_2027": ""}
+            rows.append(row)
+        if row["status_2027"] == "not_running":
+            continue
+        lines.append(f"not relevant: {org}: {row['status_2027'] or '(new row)'} -> not_running in sources.csv")
+        row["status_2027"] = "not_running"
+    sources.save(rows, path)
+    return lines
+
+
 def pull(download=download_tab, root: Path = ROOT, today: str | None = None, sleep=time.sleep) -> int:
     """Download the tabs, snapshot them, stage finished tasks. Returns 1 (and writes nothing) on a Sheet problem."""
     root = Path(root)
@@ -421,6 +452,12 @@ def pull(download=download_tab, root: Path = ROOT, today: str | None = None, sle
         if task["org_id"] not in org_ids and task["task_id"] not in dict(find_rejected):
             rejected.append((task["task_id"], f"org_id '{task['org_id']}' is not in organizations.csv"))
     urls = {o: u for o, u in urls.items() if o in org_ids}
+    dropped = []
+    for tid, org in not_relevant_orgs(tasks, old_tasks):
+        if org in org_ids:
+            dropped.append(org)
+        else:
+            task_messages.append(f"{tid}: org_id '{org}' is not in organizations.csv: not_relevant ignored")
 
     for line in task_messages:
         print(f"WARNING {line}")
@@ -436,6 +473,9 @@ def pull(download=download_tab, root: Path = ROOT, today: str | None = None, sle
         staging.replace_org_facts(season, facts, root)  # a reviewed Orgs row: a cleared cell clears the fact
     if urls:
         for line in _apply_urls(urls, root / "data" / "sources.csv"):
+            print(line)
+    if dropped:
+        for line in _apply_not_running(dropped, root / "data" / "sources.csv"):
             print(line)
     # The snapshot goes last: a crash above leaves the old one, so the next pull redoes the work.
     _write_csv(private / NEEDS_HELP_FILE, ["task_id", "reason"],
@@ -464,6 +504,8 @@ class PushPlan:
 def task_for(source: dict, has_draft: bool) -> tuple[str, int] | None:
     """The kind of task a source row needs and how many minutes it takes, or None."""
     status = source.get("status_2027", "")
+    if status == "not_running":
+        return None
     if not source.get("listing_url", "").strip() or "fetch failed" in source.get("notes", ""):
         kind = "find_page"
     elif status == "changed":

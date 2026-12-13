@@ -22,6 +22,10 @@ class TaskFor(unittest.TestCase):
         self.assertIsNone(ss.task_for(SRC(status_2027="posted"), False))      # waits for extraction
         self.assertEqual(ss.task_for(SRC(status_2027="changed"), False), ("check_changes", 10))
 
+    def test_not_running_gets_no_task(self):
+        self.assertIsNone(ss.task_for(SRC(status_2027="not_running", listing_url=""), False))
+        self.assertIsNone(ss.task_for(SRC(status_2027="not_running", notes="fetch failed 2026-12-15: HTTP 404"), False))
+
     def test_unchecked_robots_is_entered_by_hand(self):
         self.assertEqual(ss.task_for(SRC(status_2027="posted", robots_ai_optout=""), False), ("enter_new", 45))
 

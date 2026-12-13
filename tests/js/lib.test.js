@@ -153,11 +153,11 @@ test('parseCsv tolerates a BOM, a missing final newline and short rows', () => {
 test('groupTasks buckets open tasks by time and sorts by due date', () => {
   const t = (task_id, minutes, status, due = '', org_name = task_id) => ({ task_id, minutes, status, due, org_name });
   const g = groupTasks([t('a', '2', 'open'), t('b', '10', 'open', '2027-02-04'), t('c', '10', 'open', '2027-01-12'),
-    t('d', '10', 'open'), t('e', '45', 'open'), t('f', '10', 'claimed'), t('g', '10', 'done'), t('h', '2', 'needs_help')]);
+    t('d', '10', 'open'), t('e', '45', 'open'), t('f', '10', 'claimed'), t('g', '10', 'done'), t('h', '2', 'needs_help'), t('i', '2', 'not_relevant')]);
   assert.deepEqual(g.quick.map(x => x.task_id), ['a']);
   assert.deepEqual(g.medium.map(x => x.task_id), ['c', 'b', 'd']);
   assert.deepEqual(g.long.map(x => x.task_id), ['e']);
-  assert.deepEqual(g.counts, { open: 5, claimed: 1, done: 1, needs_help: 1, total: 8 });
+  assert.deepEqual(g.counts, { open: 5, claimed: 1, done: 2, needs_help: 1, total: 9 });
 });
 test('groupTasks: boundaries, bad minutes, unknown status, ties by org name', () => {
   const t = (task_id, minutes, status, due = '', org_name = task_id) => ({ task_id, minutes, status, due, org_name });
