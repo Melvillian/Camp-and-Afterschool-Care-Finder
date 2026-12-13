@@ -36,8 +36,7 @@ let activeFilters = {
   scholarship: '',
   county: '',
   date: '',
-  showPast: false,
-  newSeasonOnly: false
+  showOlder: false
 };
 
 // ===== DOM References =====
@@ -50,10 +49,12 @@ const filterWeek = document.getElementById('filterWeek');
 const filterMaxCost = document.getElementById('filterMaxCost');
 const filterScholarship = document.getElementById('filterScholarship');
 const filterCounty = document.getElementById('filterCounty');
-const filterShowPast = document.getElementById('filterShowPast');
-// Camps page only: narrows the list to the newest season once some organizations have posted it.
-const filterNewSeasonOnly = document.getElementById('filterNewSeasonOnly');
+// Camps page only. Once some organizations have posted the newest season, the list shows only that
+// season by default and this checkbox brings back the older listings that have nothing newer yet.
+const filterShowOlder = document.getElementById('filterShowOlder');
 let newestSeason = null;
+let seasonMixed = false;
+let lastSeasonNoticeYear = null;
 const filterDate = document.getElementById('filterDate');
 
 const labelType = document.getElementById('labelType');
@@ -249,11 +250,20 @@ function populateDropdown(selectEl, values, firstLabel) {
   });
 }
 
+// False for listings the season rules keep off the page: ones replaced by a newer listing, and
+// prior years' listings while "Show prior years' listings" is unticked.
+function seasonVisible(p) {
+  if (visibility.get(p.uid) === 'hidden') return false;
+  if (seasonMixed && !activeFilters.showOlder && CampLib.seasonYear(p) !== newestSeason) return false;
+  return true;
+}
+
+// Offers only the weeks of listings that can currently be shown; drops a chosen week that is no longer offered.
 function populateWeekDropdown(programs) {
   resetFilterOptions(filterWeek, 'Any Week');
   const mondaySet = new Set();
   programs.forEach(p => {
-    if (!p.startDate) return;
+    if (!p.startDate || !seasonVisible(p)) return;
     const d = parseDate(p.startDate);
     if (!d) return;
     mondaySet.add(toIso(getMondayOfWeek(d)));
@@ -264,6 +274,8 @@ function populateWeekDropdown(programs) {
     opt.textContent = fmtWeekOption(iso);
     filterWeek.appendChild(opt);
   });
+  if (!mondaySet.has(activeFilters.week)) activeFilters.week = '';
+  filterWeek.value = activeFilters.week;
 }
 
 function updateFilterVisibility() {
@@ -308,8 +320,7 @@ function applyFilters() {
   const isCamp = activeCategory === 'camp';
 
   let results = categoryPrograms().filter(p => {
-    if (!activeFilters.showPast && visibility.get(p.uid) === 'hidden') return false;
-    if (activeFilters.newSeasonOnly && CampLib.seasonYear(p) !== newestSeason) return false;
+    if (!seasonVisible(p)) return false;
 
     if (search) {
       const haystack = [
@@ -988,8 +999,7 @@ function clearAllFilters() {
     scholarship: '',
     county: '',
     date: '',
-    showPast: false,
-    newSeasonOnly: false
+    showOlder: false
   };
 
   searchInput.value = '';
@@ -1002,9 +1012,9 @@ function clearAllFilters() {
   filterScholarship.value = '';
   filterCounty.value = '';
   if (filterDate) filterDate.value = '';
-  filterShowPast.checked = false;
-  activeFilters.showPast = false;
-  if (filterNewSeasonOnly) filterNewSeasonOnly.checked = false;
+  if (filterShowOlder) filterShowOlder.checked = false;
+  populateWeekDropdown(categoryPrograms());
+  updateSeasonNotice();
 }
 
 // ===== Event Listeners =====
@@ -1017,8 +1027,12 @@ filterWeek.addEventListener('change', e => { activeFilters.week = e.target.value
 filterMaxCost.addEventListener('change', e => { activeFilters.maxCost = e.target.value; update(); });
 filterScholarship.addEventListener('change', e => { activeFilters.scholarship = e.target.value; update(); });
 filterCounty.addEventListener('change', e => { activeFilters.county = e.target.value; update(); });
-filterShowPast.addEventListener('change', e => { activeFilters.showPast = e.target.checked; update(); });
-if (filterNewSeasonOnly) filterNewSeasonOnly.addEventListener('change', e => { activeFilters.newSeasonOnly = e.target.checked; update(); });
+if (filterShowOlder) filterShowOlder.addEventListener('change', e => {
+  activeFilters.showOlder = e.target.checked;
+  populateWeekDropdown(categoryPrograms());
+  updateSeasonNotice();
+  update();
+});
 
 btnClearSearch.addEventListener('click', () => {
   searchInput.value = '';
@@ -1160,20 +1174,28 @@ function renderRegSoon() {
   el.classList.remove('hidden');
 }
 
+// The last-season notice only makes sense while last season's listings are on screen.
+function updateSeasonNotice() {
+  const show = lastSeasonNoticeYear && (!seasonMixed || activeFilters.showOlder);
+  if (show) seasonNotice.textContent = `Listings marked ${lastSeasonNoticeYear} are last season's, shown for reference until that camp posts new dates.`;
+  seasonNotice.classList.toggle('hidden', !show);
+}
+
 function init() {
   allPrograms = typeof PROGRAMS !== 'undefined' ? PROGRAMS : [];
   visibility = CampLib.defaultVisibility(categoryPrograms(), TODAY);
-  const seasonYear = CampLib.lastSeasonYear(categoryPrograms(), visibility);
-  if (seasonYear) {
-    seasonNotice.textContent = `Listings marked ${seasonYear} are last season's, shown for reference until that camp posts new dates.`;
-    seasonNotice.classList.remove('hidden');
-  }
-  // Offer "Only show <year> listings" when the list mixes the newest season with last season's listings.
+  lastSeasonNoticeYear = CampLib.lastSeasonYear(categoryPrograms(), visibility);
+  // When the list mixes the newest season with older listings, show only the newest by default
+  // and offer a checkbox to bring the older ones back.
   newestSeason = CampLib.newestSeason(categoryPrograms());
-  if (filterNewSeasonOnly && newestSeason && seasonYear && seasonYear !== newestSeason) {
-    document.getElementById('newSeasonLabel').textContent = `Only show ${newestSeason} listings`;
-    document.getElementById('newSeasonGroup').classList.remove('hidden');
+  const shown = categoryPrograms().filter(p => visibility.get(p.uid) !== 'hidden');
+  seasonMixed = Boolean(filterShowOlder && newestSeason
+    && shown.some(p => CampLib.seasonYear(p) === newestSeason)
+    && shown.some(p => CampLib.seasonYear(p) !== newestSeason));
+  if (seasonMixed) {
+    document.getElementById('showOlderGroup').classList.remove('hidden');
   }
+  updateSeasonNotice();
   calendarState = CampLib.calendarStart(categoryPrograms(), TODAY);
   applyCategoryUiText();
   updateFilterVisibility();
