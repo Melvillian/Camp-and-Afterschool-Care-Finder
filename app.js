@@ -480,9 +480,9 @@ function escapeCsvCell(val) {
   return str;
 }
 
-function exportCostSummary(p) {
-  if (p.isFree) return 'Free (Federally Funded)';
-  if (!p.cost || p.cost === 0) return 'Contact for pricing';
+function programCostSummary(p, missingPrice = 'Contact for pricing') {
+  if (p.isFree) return /\bfederal\b/i.test(p.fundingSource || '') ? 'Free (Federally Funded)' : 'Free';
+  if (!p.cost || p.cost === 0) return missingPrice;
   return formatCost(p.cost, p.costPeriod);
 }
 
@@ -514,7 +514,7 @@ function downloadExportCsv() {
       escapeCsvCell(p.phone),
       escapeCsvCell(p.email),
       escapeCsvCell(address),
-      escapeCsvCell(exportCostSummary(p)),
+      escapeCsvCell(programCostSummary(p)),
       escapeCsvCell(subjects)
     ].join(','));
   });
@@ -564,11 +564,8 @@ function renderCards(programs) {
       : p.category === 'afterschool' ? 'badge-afterschool'
       : 'badge-both';
 
-    const costDisplay = p.isFree
-      ? '<span class="free-badge">Free (Federally Funded)</span>'
-      : (!p.cost || p.cost === 0)
-        ? '<span class="free-badge">Contact for pricing</span>'
-        : `<span>${CampLib.escapeHtml(formatCost(p.cost, p.costPeriod))}</span>`;
+    const costClass = p.isFree || !p.cost ? ' class="free-badge"' : '';
+    const costDisplay = `<span${costClass}>${CampLib.escapeHtml(programCostSummary(p))}</span>`;
 
     const scholarshipHtml = p.scholarshipAvailable
       ? '<span class="scholarship-badge">Aid Available</span>'
@@ -677,9 +674,11 @@ function renderCalendar(programs) {
 
     const cur = new Date(start);
     while (cur <= end) {
-      const iso = toIso(cur);
-      if (!dayMap[iso]) dayMap[iso] = [];
-      dayMap[iso].push(p);
+      if (runsOnWeekday(p, cur)) {
+        const iso = toIso(cur);
+        if (!dayMap[iso]) dayMap[iso] = [];
+        dayMap[iso].push(p);
+      }
       cur.setDate(cur.getDate() + 1);
     }
   });
@@ -861,7 +860,7 @@ function openModal(p) {
 
   document.getElementById('modalHours').textContent = p.hours || 'See provider details';
   document.getElementById('modalDays').textContent = p.daysOffered || 'Varies';
-  document.getElementById('modalCost').textContent = p.isFree ? 'Free (Federally Funded)' : (!p.cost || p.cost === 0) ? 'Contact provider' : formatCost(p.cost, p.costPeriod);
+  document.getElementById('modalCost').textContent = programCostSummary(p, 'Contact provider');
   document.getElementById('modalScholarship').textContent = p.scholarshipAvailable ? 'Yes' : 'Not listed';
   document.getElementById('modalTransportation').textContent = p.transportation ? 'Yes' : 'Not listed';
   document.getElementById('modalMeals').textContent = p.mealsProvided ? 'Yes' : 'Not listed';
@@ -1091,6 +1090,13 @@ document.getElementById('btnCalNext').addEventListener('click', () => {
   renderCalendar(lastFiltered);
 });
 
+function runsOnWeekday(program, date) {
+  const days = program.daysOffered?.trim().toLowerCase();
+  if (!days) return true;
+  const weekdays = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  return days.includes(weekdays[date.getDay()]);
+}
+
 function filterCampsByDate(programs, selectedDateString) {
   if (!selectedDateString) return programs;
 
@@ -1098,13 +1104,6 @@ function filterCampsByDate(programs, selectedDateString) {
   const [sy, sm, sd] = selectedDateString.split('-').map(Number);
   const selected = new Date(sy, sm - 1, sd);
   selected.setHours(0, 0, 0, 0);
-
-  // Both full and abbreviated day names for the selected weekday.
-  const FULL_DAYS  = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
-  const SHORT_DAYS = ['sun','mon','tue','wed','thu','fri','sat'];
-  const dow = selected.getDay(); // 0 = Sunday
-  const selectedFull  = FULL_DAYS[dow];
-  const selectedShort = SHORT_DAYS[dow];
 
   return programs.filter(p => {
     // Programs with no date info are shown (they can't be ruled out).
@@ -1122,16 +1121,7 @@ function filterCampsByDate(programs, selectedDateString) {
       end.setHours(0, 0, 0, 0);
     }
 
-    // Condition A: selected date falls within the program's date range.
-    const inRange = selected >= start && selected <= end;
-    if (!inRange) return false;
-
-    // Condition B: program runs on this day of the week.
-    // If daysOffered is absent or empty, assume it runs every day.
-    if (!p.daysOffered || p.daysOffered.trim() === '') return true;
-
-    const offered = p.daysOffered.toLowerCase();
-    return offered.includes(selectedFull) || offered.includes(selectedShort);
+    return selected >= start && selected <= end && runsOnWeekday(p, selected);
   });
 }
 
