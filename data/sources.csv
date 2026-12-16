@@ -110,7 +110,7 @@ regal-gymnastics-academy,https://www.regalgym.com/,html,FALSE,,2026-12-10,3e61df
 retribe,http://www.retribe.org/,html,FALSE,,2026-12-10,1bb3e5fe77da1484,not_posted,
 river-arts,https://www.riverartsvt.org/youth-programs,html,TRUE,,2026-12-10,90b6189ad47d3b6d,posted,
 saint-michael-college-summer-camps,https://smcathletics.com/sports/2023/8/1/information-summer-camps-index.aspx,html,TRUE,,2026-12-10,b9510e6c5108109b,not_posted,
-school-of-creative-performing-arts,https://www.socapa.org/admissions/choose_course?campus_id=15,html,,,,,posted,2026-12-14: Official Burlington course list publishes summer 2027 dates and tuition.
+school-of-creative-performing-arts,https://www.socapa.org/admissions/choose_course?campus_id=15,html,FALSE,,,,merged,2026-12-16: Reviewed 27 Burlington courses on the official 2027 calendar.
 shelburne-farms,https://shelburnefarms.org/visit-and-learn/family-youth-programs/2027-summer-camp-information,html,FALSE,2027-01-10,2026-12-10,824b38529eeaca1d,not_posted,2026-12-10: 2027 application window (Jan 10-11) staged as org facts; sessions still '2026 Dates and Sessions'
 shelburne-museum-summer-camps,https://campfindervt.com/summer-camps-directory/,html,FALSE,,2026-12-10,571bb77b52b0be3b,not_posted,
 south-burlington-rec,https://secure.rec1.com/VT/south-burlington-vt-recreation-parks/catalog,rec1,FALSE,,,,not_posted,
@@ -151,3 +151,70 @@ essex-town-parks-recreation,https://www.essex.org/1654/Summer-Camps,manual,,,,,n
 camp-downer,https://campdowner.com/registration,html,,,,,merged,2026-12-15: Pilot drafts prepared for volunteer review.
 camp-billings,https://campbillings.org/about/registration-rates-dates/,html,,,,,merged,2026-12-15: Pilot drafts prepared for volunteer review.
 us-sports-camps,https://www.ussportscamps.com/swim/nike/nike-swim-camp-at-the-university-of-vermont,html,,,,,merged,2026-12-15: Pilot drafts prepared for volunteer review.
+american-dance-training-camps,https://americandancetrainingcamp.com/dates-and-rates/,html,FALSE,,,,merged,2026-12-16: Reviewed published summer 2027 sessions.
+camp-sangamon,https://campsangamon.com/dates-rates/,html,FALSE,,,,merged,2026-12-16: Reviewed published summer 2027 sessions.
+camp-ta-kum-ta,https://www.takumta.org/event/camp-ta-kum-tas-summer-camp-2/,html,FALSE,,,,merged,2026-12-16: Reviewed published summer 2027 sessions.
+machia-wilderness-camp,https://machiacamp.com/camp-2027/,html,FALSE,,,,merged,2026-12-16: Reviewed published summer 2027 sessions.
+barre-opera-house,https://barreoperahouse.org/theatre-camps.html,html,FALSE,,,,merged,2026-12-16: Reviewed published summer 2027 sessions.
+brown-ledge-camp,https://brownledge.org/session-dates/,html,FALSE,2026-10-15,,,merged,2026-12-16: Reviewed published summer 2027 sessions.
+burklyn-ballet-theatre,https://burklynballet.com/programs/burklyn-ballet-theatre/,html,FALSE,,,,merged,2026-12-16: Reviewed published summer 2027 sessions.
+camp-betsey-cox,https://campbetseycox.com/dates-rates/,html,FALSE,,,,merged,2026-12-16: Reviewed published summer 2027 sessions.
+camp-kiniya,https://www.campdudley.org/rates/,html,FALSE,,,,merged,2026-12-16: Reviewed published summer 2027 sessions.
+camp-farwell,https://farwell.com/2027-rates-and-dates/,html,FALSE,,,,merged,2026-12-16: Reviewed published summer 2027 sessions.
+night-eagle-wilderness-adventures,https://www.nighteaglewilderness.com/dates-and-rates,html,FALSE,,,,merged,2026-12-16: Reviewed published summer 2027 sessions.
+upper-valley-aquatic-center,https://www.uvacswim.org/kids/splash-camp,html,FALSE,2027-02-02,,,merged,2026-12-16: Reviewed published summer 2027 sessions.
+apple-tree-learning-centers,https://www.appletreelc.com/school-age/summer-camp/,html,,,,,not_posted,2026-12-16: Official school-age camp page. Await dated 2027 offerings.
+avalon-teaching-farm,https://www.avalonteachingfarml3c.org/camps,html,,,,,not_posted,2026-12-16: Official farm camp and registration page. Confirm the summer season and dates.
+beaver-brook-childrens-school,https://www.beaverbrookschool.com/summercamp,html,,,,,not_posted,2026-12-16: Official nature exploration camp. Await dated 2027 offerings.
+bennington-theater,https://benningtontheater.org/summer-camp,html,,,,,not_posted,2026-12-16: Official summer camp page. Await dated 2027 offerings.
+bethany-birches-camp,https://bethanybirches.org/summer-camps/,html,FALSE,,,,not_posted,2026-12-16: Summer overview still says 2026. The registration page confirms winter 2027. Check the summer enrollment catalog for explicit dates.
+bonnyvale-environmental-education-center,https://beec.org/day-camps/,manual,TRUE,,,,not_posted,2026-12-16: Official page says summer dates will be published in January. Winter and spring dates are separate.
+cedar-circle-farm-education-center,https://cedarcirclefarm.org/education/summer-day-camp,html,FALSE,,,,not_posted,2026-12-16: Official summer day camp page. Verify dated 2027 sessions.
+central-vermont-gymnastics-academy,https://cvtga.com/camps/,html,,,,,not_posted,2026-12-16: Official camp page. Await dated 2027 offerings.
+common-roots,https://www.commonroots.org/farm-forest-summer-camp,html,,,,,not_posted,2026-12-16: Official Farm & Forest program still shows summer 2026.
+coyote-hill-mountain-bike-camp,https://www.coyotehillcamp.com/day-camp,html,,,,,not_posted,2026-12-16: Official day camp page on www host. Confirm 2027 dates.
+elevate-movement-collective,https://www.elevatemovementcollective.com/summer-camp,html,,,,,not_posted,2026-12-16: Official page still lists summer 2026.
+fairbanks-museum-planetarium,https://fairbanksmuseum.org/camps/,html,,,,,not_posted,2026-12-16: Official camp page. Await dated 2027 offerings.
+far-post-soccer-club,https://www.farpostsoccerclub.com/summer-camps,html,,,,,not_posted,2026-12-16: Official camp page still lists 2026 registration.
+front-porch-summer-camp,https://thefrontporchvt.com/,html,,,,,not_posted,2026-12-16: Found an official provider site separate from shared social hosting. Confirm dated 2027 sessions.
+gnat-tv,https://gnat-tv.org/camps/,manual,FALSE,,,,not_posted,2026-12-16: Summer 2027 schedule is due in early 2027. Winter camp is separate.
+green-mountain-adventures,https://www.mmvt.com/gma/kids-camps,manual,FALSE,,,,not_posted,"2026-12-16: 2027 page lists camp months, but exact start and end dates are incomplete. Opening text disagrees with the calendar weekday."
+green-mountain-camp-for-girls,https://www.greenmountaincamp.org/,manual,FALSE,,,,not_posted,2026-12-16: Provider announces 2027 registration coming soon.
+green-mountain-council-scouting-america,https://scoutingvermont.org/summer/,manual,,,,,not_posted,2026-12-16: Official council camp directory. Confirm dates and eligibility by site.
+hillcrest-stables,https://www.hillcreststables.org/blank-6,html,,,,,not_posted,2026-12-16: Official camp page lists summer 2025. Confirm the camp is returning.
+living-tree-alliance,https://www.livingtreealliance.com/camps,manual,,,,,not_posted,2026-12-16: Provider specifically says summer 2027 dates are coming soon.
+mad-river-trails-alliance,https://www.madrivertrailsalliance.org/youth-programs,manual,,,,,not_posted,2026-12-16: Official youth-program page. Verify 2027 camp dates and venues.
+mad-river-valley-arts,https://www.madrivervalleyarts.org/summer-camps,html,,,,,not_posted,2026-12-16: Official listings are from summer 2026.
+middlebury-area-land-trust,https://www.maltvt.org/camps,html,,,,,not_posted,2026-12-16: Official camp page still lists summer 2026.
+middlebury-community-music-center,https://www.mcmcvt.org/camps,manual,,,,,not_posted,2026-12-16: Provider asks families to stay tuned for 2027 summer details.
+middlebury-studio-school,https://middleburystudioschool.org/camps/,html,,,,,not_posted,2026-12-16: Official camp page. Confirm 2027 summer dates before staging.
+montshire-museum-of-science,https://montshire.org/programs/for-children-families/summer-camps/,html,FALSE,,,,not_posted,"2026-12-16: Museum’s summer camps use its Norwich, Vermont site. Await dated 2027 offerings."
+new-england-center-for-circus-arts,https://necenterforcircusarts.org/programs/youth-camps/,manual,,,,,not_posted,2026-12-16: Official youth camp page says dates are coming soon for 2027 summer offerings.
+northwoods-stewardship-center,https://www.northwoodscenter.org/wordpress/,manual,,,,,not_posted,2026-12-16: Official site links to summer camps. Currently visible 2027 dates are winter break.
+phloem-flower-farm,https://phloemflowerfarm.wordpress.com/summer-camp-2026/,manual,,,,,not_posted,2026-12-16: Official site shows summer 2026. Check for replacement 2027 page.
+poker-hill-arts,https://www.pokerhillarts.com/summer-camps,html,,,,,not_posted,2026-12-16: Official provider’s summer camps page. Confirm 2027 dates.
+rugged-adventures,https://ruggedadventurescamp.com/day-camp.html,html,,,,,not_posted,2026-12-16: Official day camp page found on the non-www host. Confirm dated 2027 sessions.
+rutland-recreation-and-parks-department,https://www.rutlandrec.com/camps,html,,,,,not_posted,2026-12-16: Official catalog lists 2026 summer camp information.
+saxon-hill-school,https://saxonhillschool.org/summer-camp/,html,,,,,not_posted,2026-12-16: Official summer camp information. Confirm dated 2027 offerings.
+shelburne-parks-and-recreation,https://shelburnevt.org/160/Parks-Recreation,manual,,,,,not_posted,2026-12-16: Town recreation department with a 2026 camp guide. Use the living department page to find updated dates.
+sleepy-hollow-inn-ski-bike-center,https://skisleepyhollow.com/summer-camps/,html,,,,,not_posted,2026-12-16: Official non-www camp page lists summer 2026.
+stowe-recreation-department,https://www.stowevt.gov/Departments/Parks-Recreation/Summer-Camp,html,FALSE,,,,not_posted,2026-12-16: Official municipal summer camp page. Await year-labeled 2027 offerings.
+sugarbush-resort,https://www.sugarbush.com/summer/summer-camps,html,,,,,not_posted,2026-12-16: Official resort camp page. Await dated 2027 offerings.
+sunrise-gymnastics,https://www.sunrisegym.com/camps,html,,,,,not_posted,2026-12-16: Official summer camp page. Check the registration catalog for dated 2027 offerings.
+tw-wood-museum,https://twwoodmuseum.org/,manual,,,,,not_posted,2026-12-16: Museum identifies youth summer camps. Find a dated 2027 schedule.
+the-willowell-foundation,https://www.willowell.org/willowell-summer-camps-2026,manual,,,,,not_posted,2026-12-16: Provider says the 2027 summer camp launch is expected in early February.
+vermont-commons-school,https://www.vermontcommons.org/summer-day-camps,manual,,,,,not_posted,2026-12-16: Official site says the 2027 lineup is being prepared.
+vermont-day-school,https://vtdayschool.org/academics/summer-camp/,html,,,,,not_posted,2026-12-16: Official camp page. Confirm year-labeled 2027 schedules.
+vermont-fish-wildlife-department,https://www.vtfishandwildlife.com/learn-more/gmcc,manual,TRUE,,,,not_posted,2026-12-16: Official Green Mountain Conservation Camp page. Check year-labeled schedules and tuition.
+vermont-folklife,https://www.vtfolklife.org/trad-camp-updates,manual,TRUE,,,,not_posted,2026-12-16: Official organizer and ages confirmed. Dates checked describe a past session.
+vermont-state-university,https://vermontstate.edu/summer-camps-and-programs/,manual,,,,,not_posted,2026-12-16: Official university camp directory. Confirm individual 2027 camp locations and ages.
+vermont-works-for-women,https://vtworksforwomen.org/program/rosies-girls-camp/,manual,,,,,not_posted,2026-12-16: Official Rosie’s Girls program page. Adult Trailblazers notices are separate.
+west-bolton-golf-club,https://www.westboltongolfclub.com/-junior-camps,html,,,,,not_posted,2026-12-16: Official junior camps page. Confirm dated 2027 sessions.
+billings-farm-and-museum,https://billingsfarm.org/camps-at-the-farm/,html,,,,,not_posted,2026-12-16: Woodstock museum camp operator is distinct from Camp Billings. Await verified 2027 summer sessions.
+camp-killooleet,https://www.killooleet.com/enrollment,manual,TRUE,,,,not_posted,2026-12-16: Official enrollment page. Follow the runbook’s manual path for opted-out sites.
+kimberly-farms,https://kimberlyfarms.org/camps/,html,,,,,not_posted,2026-12-16: Official day and overnight camp page. Confirm year-specific dates.
+orchard-valley-waldorf-school,https://www.ovws.org/summer-camp,manual,,,,,not_posted,2026-12-16: Official Grace Farm camp page. Admissions for 2027–28 do not establish summer camp dates.
+the-nature-museum,https://www.nature-museum.org/summer-and-vacation-camps,html,,,,,not_posted,2026-12-16: Official summer camp page. Confirm dated 2027 summer offerings.
+vermont-youth-dancers,https://vermontyouthdancers.org/camps/,html,,,,,not_posted,2026-12-16: Official camp page. Await dated 2027 summer sessions.
+hosmer-point,https://www.hosmerpoint.com/dates,html,TRUE,,,,posted,2026-12-16: Official summer 2027 schedule. Volunteer entry required under the runbook.
+camp-thorpe,https://www.campthorpe.org/,html,TRUE,,,,posted,2026-12-16: Official summer 2027 schedule. Volunteer entry required under the runbook.
