@@ -63,7 +63,7 @@ healthy-kids,https://www.healthykidsprograms.com,html,FALSE,,2026-12-10,46b0dde1
 heartworks,https://heartworksearlyed.com/,html,TRUE,,2026-12-10,24592ee940c1e366,not_posted,
 hockey-camp,https://gchockey.com/camps/vermont/cairns-arena,html,FALSE,,2026-12-10,ba895470af6bcb46,not_posted,
 hometown-hockey-vt,https://www.hometownhockeyvt.com/,html,TRUE,,2026-12-10,b9e1142b5330ccb8,posted,
-horizons-day-camp,https://www.vermontcamps.org/camps/aloha-foundation-camp-horizons-day-camp,html,TRUE,,2026-12-10,47b6a94d95a0597f,not_posted,
+horizons-day-camp,https://alohafoundation.org/horizons/,html,,,,,merged,2026-12-15: Pilot drafts prepared for volunteer review.
 hulbert-outdoor-center,https://www.vermontcamps.org/camps/hulbert-outdoor-center,html,TRUE,,2026-12-10,acbd91c885f0986c,not_posted,
 international-sailing-school-club,https://www.vermontsailingschool.com/,html,FALSE,,2026-12-10,e3b0c44298fc1c14,not_posted,
 iyengar-yoga-center-yoga-adventure-camp,https://www.iycvt.com/workshops,html,FALSE,,2026-12-10,4ed0c43874abc994,not_posted,2026-11-23: 2027 is an adult weekend workshop (Feb 5-7) and a 2026/27 kids yoga series; no summer camp listed
@@ -110,7 +110,7 @@ regal-gymnastics-academy,https://www.regalgym.com/,html,FALSE,,2026-12-10,3e61df
 retribe,http://www.retribe.org/,html,FALSE,,2026-12-10,1bb3e5fe77da1484,not_posted,
 river-arts,https://www.riverartsvt.org/youth-programs,html,TRUE,,2026-12-10,90b6189ad47d3b6d,posted,
 saint-michael-college-summer-camps,https://smcathletics.com/sports/2023/8/1/information-summer-camps-index.aspx,html,TRUE,,2026-12-10,b9510e6c5108109b,not_posted,
-school-of-creative-performing-arts,https://waterfrontdiving.com/,html,FALSE,,2026-12-10,dc12c9a3260f2119,not_posted,
+school-of-creative-performing-arts,https://www.socapa.org/admissions/choose_course?campus_id=15,html,,,,,posted,2026-12-14: Official Burlington course list publishes summer 2027 dates and tuition.
 shelburne-farms,https://shelburnefarms.org/visit-and-learn/family-youth-programs/2027-summer-camp-information,html,FALSE,2027-01-10,2026-12-10,824b38529eeaca1d,not_posted,2026-12-10: 2027 application window (Jan 10-11) staged as org facts; sessions still '2026 Dates and Sessions'
 shelburne-museum-summer-camps,https://campfindervt.com/summer-camps-directory/,html,FALSE,,2026-12-10,571bb77b52b0be3b,not_posted,
 south-burlington-rec,https://secure.rec1.com/VT/south-burlington-vt-recreation-parks/catalog,rec1,FALSE,,,,not_posted,
@@ -146,3 +146,8 @@ winooski-sd,https://www.winooskivt.gov,html,TRUE,,2026-12-10,e721b887cf80222b,no
 wonder-roots,https://www.wonderrootsllc.com/,html,FALSE,,2026-12-10,f3bd97e3db9ebbe0,not_posted,
 ymca-camp-abnaki,https://campabnaki.org/summer-camp-options/day-camp/#overnightR-dates-fees,html,FALSE,2027-01-07,2026-12-10,057c2cba5a302365,extracted,
 ywca-vt,https://ywcavt.org/dates-rates-registration,html,TRUE,,2026-12-10,28382676928f7c98,not_posted,
+bristol-recreation-department,https://bristolvt.myrec.com/info/activities/default.aspx,manual,,,,,not_posted,2026-12-14: Checked the municipal MyRec listings for summer 2027. Check manually because the catalog also lists other seasons and sports.
+essex-town-parks-recreation,https://www.essex.org/1654/Summer-Camps,manual,,,,,not_posted,2026-12-14: Town of Essex camp page links to 2026 schedules. Check manually for a year-labeled 2027 schedule.
+camp-downer,https://campdowner.com/registration,html,,,,,merged,2026-12-15: Pilot drafts prepared for volunteer review.
+camp-billings,https://campbillings.org/about/registration-rates-dates/,html,,,,,merged,2026-12-15: Pilot drafts prepared for volunteer review.
+us-sports-camps,https://www.ussportscamps.com/swim/nike/nike-swim-camp-at-the-university-of-vermont,html,,,,,merged,2026-12-15: Pilot drafts prepared for volunteer review.
